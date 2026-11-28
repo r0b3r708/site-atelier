@@ -21,7 +21,7 @@
       cta_read_article: 'Citește articolul',
       cta_order_bag: 'Comandă',
       cta_start_story: 'Începe povestea genții tale',
-      cta_testimonials_page: 'Vezi toate testimonialele',
+      cta_testimonials_page: 'Vezi toate Testimonialele',
       process_hero_badge: '🪡 Atelier de familie · 100% manual',
       testimonials_eyebrow: 'Voces Clientium',
       testimonials_title: 'Gânduri și povești de la clienții noștri 💬',

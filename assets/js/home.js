@@ -1,5 +1,4 @@
-/* Atelier Corium — Homepage Controller (Acasă)
-   All section CTAs positioned on the RIGHT and LAST after the content they represent */
+/* Atelier Corium — Homepage Controller (Acasă) */
 (function () {
   function avatarSVG() {
     return `
@@ -74,7 +73,7 @@
       <!-- ZIPPER 1 (LEFT TO RIGHT) -->
       ${zipperHTML('ltr')}
 
-      <!-- SECTION 1: PRODUCTS GALLERY + CTA /produse (RIGHT, LAST) -->
+      <!-- SECTION 1: PRODUCTS GALLERY (CTA "Vezi toate gențile" to the RIGHT of text) -->
       <section class="home-section reveal" id="sectiune-produse" aria-labelledby="home-prod-heading">
         <div class="container">
           <div class="section-header">
@@ -82,6 +81,9 @@
               <span class="eyebrow">${esc(t('eyebrow_products'))}</span>
               <h2 id="home-prod-heading">${esc(setting(s, 'home_products_title'))}</h2>
               <p>${esc(setting(s, 'home_products_text'))}</p>
+            </div>
+            <div>
+              ${bagCTA(t('cta_explore_products'), '/produse')}
             </div>
           </div>
 
@@ -93,17 +95,13 @@
               </figure>
             `).join('')}
           </div>
-
-          <div class="section-cta-end">
-            ${bagCTA(t('cta_explore_products'), '/produse')}
-          </div>
         </div>
       </section>
 
       <!-- ZIPPER 2 (RIGHT TO LEFT) -->
       ${zipperHTML('rtl')}
 
-      <!-- SECTION 2: ARTISAN PROCESS + CRAFT GALLERY + CTA /proces (RIGHT, LAST) -->
+      <!-- SECTION 2: ARTISAN PROCESS (CTA "Descoperă procesul" below paragraph, aligned RIGHT) -->
       <section class="home-section reveal" id="sectiune-proces" aria-labelledby="home-proc-heading">
         <div class="container">
           <div class="craft-split">
@@ -111,6 +109,9 @@
               <span class="eyebrow">${esc(t('eyebrow_process'))}</span>
               <h2 id="home-proc-heading">${esc(setting(s, 'home_process_title'))}</h2>
               <p>${esc(setting(s, 'home_process_text'))}</p>
+              <div class="card-cta-end" style="margin-top:22px;">
+                ${bagCTA(t('cta_explore_process'), '/proces')}
+              </div>
             </div>
 
             <div class="craft-collage" aria-label="${esc(t('eyebrow_process'))}">
@@ -128,24 +129,23 @@
               </figure>
             </div>
           </div>
-
-          <div class="section-cta-end">
-            ${bagCTA(t('cta_explore_process'), '/proces')}
-          </div>
         </div>
       </section>
 
       <!-- ZIPPER 3 (LEFT TO RIGHT) -->
       ${zipperHTML('ltr')}
 
-      <!-- SECTION 3: LATEST 4 BLOG ARTICLES + CTA /blog (RIGHT, LAST) -->
+      <!-- SECTION 3: LATEST 4 BLOG ARTICLES (Blog CTA top-right aligned with Jurnal & povești; "Citește articolul" CTAs centered) -->
       <section class="home-section reveal" id="sectiune-blog" aria-labelledby="home-blog-heading">
         <div class="container">
-          <div class="section-header">
+          <div class="section-header" style="align-items: center;">
             <div class="section-header__copy">
               <span class="eyebrow">${esc(t('eyebrow_blog'))}</span>
               <h2 id="home-blog-heading">${esc(setting(s, 'home_blog_title'))}</h2>
               <p>${esc(setting(s, 'home_blog_text'))}</p>
+            </div>
+            <div>
+              ${bagCTA(t('nav_blog'), '/blog', 'cta-bag--subtle')}
             </div>
           </div>
 
@@ -156,15 +156,11 @@
                 <div class="blog-mini-card__meta">✍️ ${esc(post.author)} · ${esc(formatDate(post.published_date))}</div>
                 <h3 class="blog-mini-card__title">${esc(pick(post, 'title'))}</h3>
                 <p class="blog-mini-card__excerpt">${esc(pick(post, 'excerpt'))}</p>
-                <div class="card-cta-end">
+                <div class="card-cta-center">
                   ${bagCTA(t('cta_read_article'), '', 'cta-bag--sm', `data-open-post="${post.id}"`)}
                 </div>
               </article>
             `).join('')}
-          </div>
-
-          <div class="section-cta-end">
-            ${bagCTA(t('nav_blog'), '/blog', 'cta-bag--subtle')}
           </div>
         </div>
       </section>
@@ -172,7 +168,7 @@
       <!-- ZIPPER 4 (RIGHT TO LEFT) -->
       ${zipperHTML('rtl')}
 
-      <!-- SECTION 4: CLIENT TESTIMONIALS + CTA /testimoniale (RIGHT, LAST) -->
+      <!-- SECTION 4: CLIENT TESTIMONIALS (CTA "Vezi toate Testimonialele" CENTERED) -->
       <section class="home-section reveal" id="sectiune-testimoniale" aria-labelledby="home-test-heading">
         <div class="container">
           <div class="section-header">
@@ -202,7 +198,7 @@
             `).join('')}
           </div>
 
-          <div class="section-cta-end">
+          <div class="section-cta-center">
             ${bagCTA(t('cta_testimonials_page'), '/testimoniale')}
           </div>
         </div>

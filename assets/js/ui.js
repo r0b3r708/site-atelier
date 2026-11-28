@@ -106,6 +106,7 @@
     if (p.includes('produse')) return 'produse';
     if (p.includes('proces')) return 'proces';
     if (p.includes('blog')) return 'blog';
+    if (p.includes('testimoniale')) return 'testimoniale';
     if (p.includes('contact')) return 'contact';
     if (p === '/' || p.endsWith('index.html')) return 'home';
     return '';
@@ -127,6 +128,7 @@
       { key: 'produse', href: '/produse', label: t('nav_products') },
       { key: 'proces', href: '/proces', label: t('nav_process') },
       { key: 'blog', href: '/blog', label: t('nav_blog') },
+      { key: 'testimoniale', href: '/testimoniale', label: t('nav_testimonials') },
       { key: 'contact', href: '/contact', label: t('nav_contact') }
     ];
 
@@ -239,7 +241,7 @@
         <div class="chain-leather-divider__track"></div>
       </div>
       <footer class="site-footer" role="contentinfo">
-        <div class="container">
+        <div class="footer-inner">
           <div class="footer-grid">
             <div class="footer-col">
               <h2 class="footer-col__title">${esc(t('footer_col1'))}</h2>
