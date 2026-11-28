@@ -6,8 +6,10 @@
    ========================================================================== */
 
 :root {
-  /* Typography */
-  --font-main: 'Story Script', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji', cursive;
+  /* Typography — Oswald for headings/display, Roboto for body copy */
+  --font-display: 'Oswald', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji', sans-serif;
+  --font-body: 'Roboto', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji', sans-serif;
+  --font-main: var(--font-body);
 
   /* Geometry — STRICT 5px everywhere */
   --radius: 5px;

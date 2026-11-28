@@ -103,13 +103,17 @@
 }
 
 .site-logo__name {
-  font-size: clamp(1.3rem, 1.1rem + 0.5vw, 1.6rem);
-  letter-spacing: 0.03em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.22rem, 1.05rem + 0.45vw, 1.5rem);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   color: var(--leather-strap-text);
 }
 
 .site-logo__sub {
-  font-size: 0.82rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
   color: var(--brass-bright);
   letter-spacing: 0.08em;
 }
@@ -134,8 +138,11 @@
   padding: 6px 12px;
   color: var(--leather-strap-text);
   text-decoration: none;
-  font-size: 1.2rem;
-  letter-spacing: 0.03em;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.06rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   border-radius: var(--radius);
   transition: color var(--transition), background-color var(--transition);
 }
@@ -354,7 +361,11 @@
   border-radius: var(--radius);
   color: var(--ink);
   text-decoration: none;
-  font-size: 1.3rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .mobile-drawer__link[aria-current="page"] {

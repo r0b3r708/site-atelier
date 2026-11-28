@@ -452,9 +452,97 @@
 .craft-collage__caption {
   display: block;
   margin-top: 6px;
+  font-family: var(--font-display);
   font-size: 0.95rem;
+  letter-spacing: 0.03em;
   color: var(--ink-soft);
   text-align: center;
+}
+
+.craft-slider-nav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .craft-collage {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+
+  .craft-collage::-webkit-scrollbar {
+    display: none;
+  }
+
+  .craft-collage__frame,
+  .craft-collage__frame:nth-child(1),
+  .craft-collage__frame:nth-child(2),
+  .craft-collage__frame:nth-child(3) {
+    grid-column: auto;
+    margin-top: 0;
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+    margin-inline: 0;
+  }
+
+  .craft-slider-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .craft-slider-btn {
+    min-width: 40px;
+    height: 38px;
+    padding: 0 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+  }
+
+  .craft-slider-btn:hover {
+    border-color: var(--brass);
+    color: var(--leather);
+  }
+
+  .craft-slider-dots {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .craft-slider-dot {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 10px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    color: var(--ink-muted);
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+  }
+
+  .craft-slider-dot.is-active {
+    background: var(--leather);
+    border-color: var(--brass);
+    color: #FAF3E8;
+  }
 }
 
 /* Homepage Section 3: Latest 4 Blog Posts */

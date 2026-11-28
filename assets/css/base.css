@@ -36,10 +36,10 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: var(--font-main);
-  font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.28rem);
-  line-height: 1.62;
-  letter-spacing: 0.015em;
+  font-family: var(--font-body);
+  font-size: clamp(0.98rem, 0.94rem + 0.22vw, 1.08rem);
+  line-height: 1.65;
+  letter-spacing: 0.008em;
   color: var(--ink);
   background-color: var(--bg);
   /* Subtle warm linen grain texture */
@@ -57,24 +57,24 @@ body.modal-open {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-main);
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: 0.02em;
-  margin: 0 0 0.65em;
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.18;
+  letter-spacing: 0.025em;
+  margin: 0 0 0.6em;
   color: var(--ink);
 }
 
 h1 {
-  font-size: clamp(2.25rem, 1.7rem + 2.5vw, 3.8rem);
+  font-size: clamp(2.1rem, 1.6rem + 2.2vw, 3.45rem);
 }
 
 h2 {
-  font-size: clamp(1.85rem, 1.45rem + 1.6vw, 2.85rem);
+  font-size: clamp(1.7rem, 1.35rem + 1.4vw, 2.55rem);
 }
 
 h3 {
-  font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.95rem);
+  font-size: clamp(1.28rem, 1.12rem + 0.65vw, 1.68rem);
 }
 
 p {
@@ -158,8 +158,10 @@ select {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 1rem;
-  letter-spacing: 0.08em;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 0.92rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--brass);
   margin-bottom: 10px;
@@ -174,9 +176,8 @@ select {
 }
 
 /* ==========================================================================
-   HANDBAG-SHAPED CTA BUTTON (.cta-bag)
-   Sculpted artisan leather handbag silhouette with arched handle, brass rivets,
-   subtle stitched top flap & clasp — strictly 5px border-radius on all corners!
+   ARTISAN STITCHED CTA BUTTON (.cta-bag)
+   Clean button silhouette (no handle/strap), stitched leather accent, 5px radius
    ========================================================================== */
 
 .cta-bag {
@@ -185,45 +186,28 @@ select {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  margin-top: 18px;
-  padding: 14px 28px 13px;
-  min-height: 52px;
+  padding: 13px 26px;
+  min-height: 48px;
   border: 1.5px solid var(--brass-dark);
   border-radius: var(--radius);
   background: var(--bag-cta-bg);
   color: var(--bag-cta-ink);
   text-decoration: none;
-  font-size: clamp(1.1rem, 1rem + 0.3vw, 1.25rem);
-  letter-spacing: 0.03em;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.12rem);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   line-height: 1.1;
   box-shadow:
     inset 0 1px 0 rgba(255, 240, 215, 0.25),
-    inset 0 -3px 0 rgba(0, 0, 0, 0.16),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.16),
     var(--shadow-sm);
   transition: transform var(--transition), box-shadow var(--transition), background var(--transition), color var(--transition);
   isolation: isolate;
 }
 
-/* Sculpted arched bag handle rising above the button */
-.cta-bag::before {
-  content: "";
-  position: absolute;
-  top: -15px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 46%;
-  min-width: 54px;
-  max-width: 82px;
-  height: 16px;
-  border: 3px solid var(--bag-cta-handle);
-  border-bottom: none;
-  border-radius: var(--radius) var(--radius) 0 0;
-  box-shadow: 0 -1px 0 rgba(212, 169, 94, 0.45);
-  transition: transform var(--transition), border-color var(--transition);
-  pointer-events: none;
-}
-
-/* Fine saddle-stitching seam & tiny brass turn-lock clasp inside the bag body */
+/* Fine saddle-stitching inner seam */
 .cta-bag::after {
   content: "";
   position: absolute;
@@ -235,16 +219,7 @@ select {
 }
 
 .cta-bag .cta-clasp {
-  position: absolute;
-  top: -3px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 14px;
-  height: 8px;
-  background: linear-gradient(180deg, var(--brass-bright), var(--brass-dark));
-  border-radius: var(--radius);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
-  pointer-events: none;
+  display: none;
 }
 
 .cta-bag:hover {
@@ -253,13 +228,8 @@ select {
   transform: translateY(-2px);
   box-shadow:
     inset 0 1px 0 rgba(255, 245, 225, 0.35),
-    inset 0 -3px 0 rgba(0, 0, 0, 0.18),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.18),
     var(--shadow-md);
-}
-
-.cta-bag:hover::before {
-  transform: translateX(-50%) translateY(-2px);
-  border-color: var(--brass);
 }
 
 .cta-bag:hover::after {
@@ -270,15 +240,11 @@ select {
   transform: translateY(0);
 }
 
-/* Secondary / outline handbag CTA variant */
+/* Secondary / outline CTA button variant */
 .cta-bag--subtle {
   background: var(--bg-card);
   color: var(--ink);
   border-color: var(--border-strong);
-}
-
-.cta-bag--subtle::before {
-  border-color: var(--leather);
 }
 
 .cta-bag--subtle::after {
@@ -291,17 +257,9 @@ select {
 }
 
 .cta-bag--sm {
-  margin-top: 14px;
-  padding: 10px 20px 9px;
-  min-height: 44px;
-  font-size: 1.05rem;
-}
-
-.cta-bag--sm::before {
-  top: -12px;
-  height: 13px;
-  min-width: 44px;
-  border-width: 2.5px;
+  padding: 10px 20px;
+  min-height: 42px;
+  font-size: 0.95rem;
 }
 
 /* Subtle stitched card utility */

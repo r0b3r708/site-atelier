@@ -55,7 +55,10 @@
   border: 1px solid rgba(212, 169, 94, 0.25);
   border-radius: var(--radius);
   color: var(--leather-strap-text);
-  font-size: 1.12rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -95,6 +98,8 @@
 }
 
 .admin-stat-card__num {
+  font-family: var(--font-display);
+  font-weight: 600;
   font-size: 2.3rem;
   color: var(--leather);
   line-height: 1;
