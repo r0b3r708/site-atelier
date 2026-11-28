@@ -1,0 +1,8 @@
+name = "site-atelier"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "atelier-corium-db"
+database_id = "960c0334-3899-4db7-be5a-1b0e38bad505"
