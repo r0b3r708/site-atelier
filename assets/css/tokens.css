@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Atelier Corium — Design Tokens (Light & Dark Modes)
+   Strict constraints honored everywhere:
+   - Font family: 'Story Script' + system emoji fallbacks
+   - Border radius: EXCLUSIVELY 5px (--radius: 5px)
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-main: 'Story Script', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji', cursive;
+
+  /* Geometry — STRICT 5px everywhere */
+  --radius: 5px;
+
+  /* Palette — Warm Alabaster Linen & Vegetable-Tanned Saddle Leather (Light) */
+  --bg: #F6F1E8;
+  --bg-elevated: #EFE7D9;
+  --bg-card: #FBF8F2;
+  --bg-card-hover: #F3ECDF;
+  --ink: #221A15;
+  --ink-muted: #5C4B3E;
+  --ink-soft: #7B6757;
+
+  --leather: #7D4927;
+  --leather-deep: #553019;
+  --leather-light: #A56A3F;
+  --leather-strap: linear-gradient(180deg, #6E3E20 0%, #562E16 52%, #442310 100%);
+  --leather-strap-text: #FAF3E8;
+
+  --brass: #B0843E;
+  --brass-bright: #CCA156;
+  --brass-dark: #7A5823;
+  --stitch: rgba(176, 132, 62, 0.55);
+  --stitch-light: rgba(247, 236, 218, 0.48);
+
+  --border: rgba(85, 48, 25, 0.18);
+  --border-strong: rgba(85, 48, 25, 0.34);
+
+  --shadow-sm: 0 2px 8px rgba(34, 26, 21, 0.07);
+  --shadow-md: 0 10px 28px rgba(34, 26, 21, 0.11);
+  --shadow-lg: 0 20px 52px rgba(34, 26, 21, 0.18);
+
+  --bag-cta-bg: linear-gradient(180deg, #864F2B 0%, #6A3B1E 100%);
+  --bag-cta-bg-hover: linear-gradient(180deg, #985B33 0%, #784322 100%);
+  --bag-cta-ink: #FDF8F0;
+  --bag-cta-handle: #553019;
+
+  --zip-tape: #E5DAC8;
+  --zip-teeth: #B0843E;
+  --zip-teeth-highlight: #DFBA74;
+
+  --header-h: 76px;
+  --container: 1200px;
+  --ease-artisan: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition: 280ms var(--ease-artisan);
+}
+
+[data-theme="dark"] {
+  /* Palette — Burnished Espresso Leather & Antique Gold (Dark) */
+  --bg: #15110F;
+  --bg-elevated: #1E1814;
+  --bg-card: #241D18;
+  --bg-card-hover: #2C241E;
+  --ink: #F3EAE0;
+  --ink-muted: #CBBBA9;
+  --ink-soft: #9F8E7D;
+
+  --leather: #C4834D;
+  --leather-deep: #965B2F;
+  --leather-light: #DDA06A;
+  --leather-strap: linear-gradient(180deg, #2D1E15 0%, #20150F 55%, #170F0A 100%);
+  --leather-strap-text: #F6ECE0;
+
+  --brass: #D4A95E;
+  --brass-bright: #EAC47B;
+  --brass-dark: #9B7536;
+  --stitch: rgba(212, 169, 94, 0.45);
+  --stitch-light: rgba(212, 169, 94, 0.42);
+
+  --border: rgba(212, 169, 94, 0.18);
+  --border-strong: rgba(212, 169, 94, 0.36);
+
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.44);
+  --shadow-lg: 0 24px 58px rgba(0, 0, 0, 0.58);
+
+  --bag-cta-bg: linear-gradient(180deg, #B97741 0%, #8E5528 100%);
+  --bag-cta-bg-hover: linear-gradient(180deg, #CC874E 0%, #A26331 100%);
+  --bag-cta-ink: #17110D;
+  --bag-cta-handle: #D4A95E;
+
+  --zip-tape: #28201A;
+  --zip-teeth: #C89B50;
+  --zip-teeth-highlight: #F0CB82;
+}
