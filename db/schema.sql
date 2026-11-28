@@ -70,8 +70,9 @@ CREATE TABLE IF NOT EXISTS testimonials (
   first_name TEXT NOT NULL,
   avatar_seed TEXT NOT NULL DEFAULT 'A',
   quote_ro TEXT NOT NULL,
-  quote_en TEXT NOT NULL,
+  quote_en TEXT NOT NULL DEFAULT '',
   bag_model TEXT NOT NULL DEFAULT '',
+  image_url TEXT NOT NULL DEFAULT '',
   sort_order INTEGER NOT NULL DEFAULT 0,
   active INTEGER NOT NULL DEFAULT 1,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))

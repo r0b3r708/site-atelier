@@ -24,8 +24,8 @@ INSERT OR IGNORE INTO site_settings (key, value_ro, value_en) VALUES
   ('contact_phone', '+40 740 000 000', '+40 740 000 000'),
   ('contact_email', 'atelier@corium-neamt.ro', 'atelier@corium-neamt.ro'),
   ('contact_hours', 'Luni – Vineri: 09:30 – 18:00 · Sâmbătă: cu programare', 'Mon – Fri: 09:30 – 18:00 · Saturday: by appointment'),
-  ('social_facebook', 'https://facebook.com/', 'https://facebook.com/'),
-  ('social_instagram', 'https://instagram.com/', 'https://instagram.com/'),
+  ('social_facebook', '#', '#'),
+  ('social_instagram', '#', '#'),
   ('ga_measurement_id', '', '');
 
 INSERT OR IGNORE INTO products (id, slug, title_ro, title_en, description_ro, description_en, leather_ro, leather_en, dimensions, stitch_hours, image_url, image_alt_ro, image_alt_en, featured, sort_order) VALUES
