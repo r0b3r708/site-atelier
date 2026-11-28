@@ -39,10 +39,10 @@
 
   function bagCTA(label, href, extraClass = '', attrs = '') {
     if (href) {
-      return `<a href="${esc(href)}" class="cta-bag ${extraClass}" ${attrs}><span class="cta-clasp" aria-hidden="true"></span><span>${esc(label)}</span></a>`;
+      return `<a href="${esc(href)}" class="cta-bag ${extraClass}" ${attrs}><span>${esc(label)}</span></a>`;
     }
     const hasType = /\btype\s*=/i.test(attrs);
-    return `<button ${hasType ? '' : 'type="button"'} class="cta-bag ${extraClass}" ${attrs}><span class="cta-clasp" aria-hidden="true"></span><span>${esc(label)}</span></button>`;
+    return `<button ${hasType ? '' : 'type="button"'} class="cta-bag ${extraClass}" ${attrs}><span>${esc(label)}</span></button>`;
   }
 
   function neamtMapHTML(extraClass = '') {

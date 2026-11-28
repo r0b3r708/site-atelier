@@ -114,19 +114,30 @@
               </div>
             </div>
 
-            <div class="craft-collage" aria-label="${esc(t('eyebrow_process'))}">
-              <figure class="craft-collage__frame">
-                <img src="/assets/images/process-01.jpg" alt="Schițare tipar manual" width="1200" height="896" loading="lazy" />
-                <figcaption class="craft-collage__caption">I. Dialogus & Schița ✏️</figcaption>
-              </figure>
-              <figure class="craft-collage__frame">
-                <img src="/assets/images/process-02.jpg" alt="Cusătură manuală cu două ace" width="1200" height="896" loading="lazy" />
-                <figcaption class="craft-collage__caption">II. Sutura Manualis 🪡</figcaption>
-              </figure>
-              <figure class="craft-collage__frame">
-                <img src="/assets/images/process-03.jpg" alt="Unelte de marochinărie tradițională" width="1200" height="896" loading="lazy" />
-                <figcaption class="craft-collage__caption">III. Unelte & Ceară de Albine 🍯</figcaption>
-              </figure>
+            <div class="craft-slider-wrap">
+              <div class="craft-collage" id="craft-slider-track" aria-label="${esc(t('eyebrow_process'))}">
+                <figure class="craft-collage__frame">
+                  <img src="/assets/images/process-01.jpg" alt="Schițare tipar manual" width="1200" height="896" loading="lazy" />
+                  <figcaption class="craft-collage__caption">I. Dialogus & Schița ✏️</figcaption>
+                </figure>
+                <figure class="craft-collage__frame">
+                  <img src="/assets/images/process-02.jpg" alt="Cusătură manuală cu două ace" width="1200" height="896" loading="lazy" />
+                  <figcaption class="craft-collage__caption">II. Sutura Manualis 🪡</figcaption>
+                </figure>
+                <figure class="craft-collage__frame">
+                  <img src="/assets/images/process-03.jpg" alt="Unelte de marochinărie tradițională" width="1200" height="896" loading="lazy" />
+                  <figcaption class="craft-collage__caption">III. Unelte & Ceară de Albine 🍯</figcaption>
+                </figure>
+              </div>
+              <nav class="craft-slider-nav" id="craft-slider-nav" aria-label="Navigare galerie meșteșug">
+                <button type="button" class="craft-slider-btn" data-craft-prev aria-label="Imaginea anterioară">←</button>
+                <div class="craft-slider-dots" role="tablist">
+                  <button type="button" class="craft-slider-dot is-active" data-craft-go="0" role="tab" aria-selected="true">I</button>
+                  <button type="button" class="craft-slider-dot" data-craft-go="1" role="tab" aria-selected="false">II</button>
+                  <button type="button" class="craft-slider-dot" data-craft-go="2" role="tab" aria-selected="false">III</button>
+                </div>
+                <button type="button" class="craft-slider-btn" data-craft-next aria-label="Imaginea următoare">→</button>
+              </nav>
             </div>
           </div>
         </div>
@@ -219,6 +230,56 @@
         if (post) window.AtelierUI.openBlogModal(post);
       });
     });
+
+    /* Mobile Craft Gallery Slider Controls */
+    const track = main.querySelector('#craft-slider-track');
+    const nav = main.querySelector('#craft-slider-nav');
+    if (track && nav) {
+      const slides = Array.from(track.querySelectorAll('.craft-collage__frame'));
+      const dots = Array.from(nav.querySelectorAll('[data-craft-go]'));
+      let current = 0;
+
+      const setActive = (idx) => {
+        current = Math.max(0, Math.min(slides.length - 1, idx));
+        dots.forEach((d, i) => {
+          const active = i === current;
+          d.classList.toggle('is-active', active);
+          d.setAttribute('aria-selected', String(active));
+        });
+      };
+
+      const goTo = (idx) => {
+        const target = Math.max(0, Math.min(slides.length - 1, idx));
+        const slide = slides[target];
+        if (slide) {
+          track.scrollTo({ left: slide.offsetLeft - track.offsetLeft, behavior: 'smooth' });
+        }
+        setActive(target);
+      };
+
+      nav.querySelector('[data-craft-prev]').addEventListener('click', () => {
+        goTo((current - 1 + slides.length) % slides.length);
+      });
+      nav.querySelector('[data-craft-next]').addEventListener('click', () => {
+        goTo((current + 1) % slides.length);
+      });
+      dots.forEach(dot => {
+        dot.addEventListener('click', () => goTo(Number(dot.dataset.craftGo)));
+      });
+
+      let scrollTick = false;
+      track.addEventListener('scroll', () => {
+        if (!scrollTick) {
+          scrollTick = true;
+          requestAnimationFrame(() => {
+            const w = track.clientWidth || 1;
+            const idx = Math.round(track.scrollLeft / w);
+            setActive(idx);
+            scrollTick = false;
+          });
+        }
+      }, { passive: true });
+    }
   }
 
   document.addEventListener('DOMContentLoaded', () => {

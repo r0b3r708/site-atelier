@@ -84,7 +84,6 @@
             ${state.mode === 'local' ? `<p style="font-size:0.95rem;color:var(--ink-soft);">Previzualizare locală: <code>admin</code> / <code>AtelierNeamt2026!</code></p>` : ''}
             <div id="login-err" style="color:#a12626;min-height:22px;margin-bottom:8px;"></div>
             <button type="submit" class="cta-bag" style="width:100%;">
-              <span class="cta-clasp" aria-hidden="true"></span>
               <span>Intră în CMS</span>
             </button>
           </form>
