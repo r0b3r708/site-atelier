@@ -13,6 +13,7 @@
 - [Produse](/produse): Catalog de genți lucrate manual cu galerie mărită și solicitare comandă personalizată.
 - [Proces](/proces): Povestea pas cu pas a realizării manuale — de la schiță și selecția pielii până la cusătura cu două ace și finisare.
 - [Blog](/blog): Jurnalul atelierului despre îngrijirea pielii naturale, tehnici tradiționale și povești din spatele genților.
+- [Testimoniale](/testimoniale): Povești și impresii de la clienți cu fotografii ale genților lucrate manual.
 - [Contact](/contact): Date de contact, rețele sociale, hartă Neamț și formular interactiv de comandă/mesaj.
 - [Comandă](/comanda): Cum funcționează realizarea unei genți unicat la comandă.
 - [Livrare](/livrare): Detalii despre ambalarea artizanală și livrarea în România și UE.
