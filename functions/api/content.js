@@ -12,7 +12,7 @@ export async function onRequestGet({ env }) {
       env.DB.prepare('SELECT * FROM products WHERE active = 1 ORDER BY sort_order ASC, id ASC').all(),
       env.DB.prepare('SELECT * FROM process_steps ORDER BY sort_order ASC, id ASC').all(),
       env.DB.prepare('SELECT * FROM blog_posts WHERE published = 1 ORDER BY published_date DESC, id DESC').all(),
-      env.DB.prepare('SELECT * FROM testimonials WHERE active = 1 ORDER BY sort_order ASC, id ASC').all()
+      env.DB.prepare('SELECT * FROM testimonials WHERE active = 1 ORDER BY id DESC').all()
     ]);
 
     const settings = {};
