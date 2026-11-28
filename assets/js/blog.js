@@ -48,7 +48,7 @@
                 </div>
                 <h2 class="blog-list-item__title">${esc(pick(post, 'title'))}</h2>
                 <p>${esc(pick(post, 'excerpt'))}</p>
-                <div>
+                <div class="card-cta-end">
                   ${bagCTA(t('cta_read_article'), '', 'cta-bag--sm', `data-open-post="${post.id}"`)}
                 </div>
               </div>
