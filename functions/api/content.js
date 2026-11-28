@@ -30,7 +30,7 @@ export async function onRequestGet({ env }) {
       status: 200,
       headers: {
         'Content-Type': 'application/json; charset=utf-8',
-        'Cache-Control': 'public, max-age=60, stale-while-revalidate=300'
+        'Cache-Control': 'no-cache, no-store, must-revalidate'
       }
     });
   } catch (err) {
