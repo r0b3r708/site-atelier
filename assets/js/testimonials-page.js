@@ -208,10 +208,12 @@
 
       if (res.ok) {
         uploadedImageDataUrl = '';
-        showToast(t('test_sent_ok'));
         const fresh = await window.AtelierAPI.fetchContent(true);
         renderTestimonials(fresh);
         window.AtelierUI.initReveals();
+        const freshFb = document.getElementById('t-feedback');
+        if (freshFb) freshFb.textContent = t('test_sent_ok');
+        showToast(t('test_sent_ok'));
       } else {
         fbEl.textContent = res.error || t('test_sent_err');
       }

@@ -27,7 +27,8 @@
     if (cachedContent && !forceRefresh) return cachedContent;
 
     try {
-      const res = await fetch('/api/content', { headers: { Accept: 'application/json' } });
+      const url = forceRefresh ? `/api/content?_t=${Date.now()}` : '/api/content';
+      const res = await fetch(url, { headers: { Accept: 'application/json' }, cache: forceRefresh ? 'no-store' : 'default' });
       if (res.ok) {
         const ct = res.headers.get('content-type') || '';
         if (ct.includes('application/json')) {
