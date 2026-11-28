@@ -1,0 +1,90 @@
+/* Atelier Corium — API Client (Cloudflare Pages Functions + D1 with seamless local fallback) */
+(function () {
+  const LOCAL_OVERRIDE_KEY = 'atelier_cms_local_data_v1';
+  const LOCAL_INQUIRIES_KEY = 'atelier_local_inquiries_v1';
+
+  let cachedContent = null;
+  let liveApiAvailable = false;
+
+  function cloneSeed() {
+    return JSON.parse(JSON.stringify(window.ATELIER_SEED));
+  }
+
+  function getLocalData() {
+    try {
+      const raw = localStorage.getItem(LOCAL_OVERRIDE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return cloneSeed();
+  }
+
+  function saveLocalData(data) {
+    try { localStorage.setItem(LOCAL_OVERRIDE_KEY, JSON.stringify(data)); } catch (_) {}
+    cachedContent = data;
+  }
+
+  async function fetchContent(forceRefresh = false) {
+    if (cachedContent && !forceRefresh) return cachedContent;
+
+    try {
+      const res = await fetch('/api/content', { headers: { Accept: 'application/json' } });
+      if (res.ok) {
+        const ct = res.headers.get('content-type') || '';
+        if (ct.includes('application/json')) {
+          const data = await res.json();
+          if (data && data.settings && Array.isArray(data.products)) {
+            liveApiAvailable = true;
+            cachedContent = data;
+            return data;
+          }
+        }
+      }
+    } catch (_) {
+      /* Static preview fallback */
+    }
+
+    liveApiAvailable = false;
+    cachedContent = getLocalData();
+    return cachedContent;
+  }
+
+  async function submitInquiry(payload) {
+    try {
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        const data = await res.json();
+        return { ok: true, mode: 'd1', data };
+      }
+    } catch (_) {}
+
+    /* Fallback save for local static preview */
+    try {
+      const list = JSON.parse(localStorage.getItem(LOCAL_INQUIRIES_KEY) || '[]');
+      list.unshift({
+        id: Date.now(),
+        ...payload,
+        status: 'nou',
+        created_at: new Date().toISOString()
+      });
+      localStorage.setItem(LOCAL_INQUIRIES_KEY, JSON.stringify(list));
+    } catch (_) {}
+    return { ok: true, mode: 'local' };
+  }
+
+  function isLiveApi() {
+    return liveApiAvailable;
+  }
+
+  window.AtelierAPI = {
+    fetchContent,
+    submitInquiry,
+    getLocalData,
+    saveLocalData,
+    isLiveApi,
+    LOCAL_INQUIRIES_KEY
+  };
+})();
