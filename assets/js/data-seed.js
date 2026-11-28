@@ -54,8 +54,8 @@ window.ATELIER_SEED = {
       ro: 'Luni – Vineri: 09:30 – 18:00 · Sâmbătă: cu programare',
       en: 'Mon – Fri: 09:30 – 18:00 · Saturday: by appointment'
     },
-    social_facebook: { ro: 'https://facebook.com/', en: 'https://facebook.com/' },
-    social_instagram: { ro: 'https://instagram.com/', en: 'https://instagram.com/' },
+    social_facebook: { ro: '#', en: '#' },
+    social_instagram: { ro: '#', en: '#' },
     ga_measurement_id: { ro: '', en: '' }
   },
 
@@ -344,26 +344,26 @@ window.ATELIER_SEED = {
     {
       id: 1, first_name: 'Ioana', avatar_seed: 'I',
       quote_ro: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Când am deschis săculețul de in, mirosul de piele naturală și finețea fiecărei cusături m-au emoționat profund. Este cu adevărat geanta mea pentru o viață! ✨',
-      quote_en: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Opening the linen dustbag and seeing every hand stitch took my breath away. Truly a bag for life! ✨',
-      bag_model: 'Pera Aurelia — Cognac', sort_order: 1
+      quote_en: '',
+      bag_model: 'Pera Aurelia — Cognac', image_url: '/assets/images/bag-01.jpg', sort_order: 1
     },
     {
       id: 2, first_name: 'Andreea', avatar_seed: 'A',
       quote_ro: 'Vestibulum vitae sapien in lacus varius dignissim. Am ales împreună culoarea și buzunarul interior pentru agendă. Comunicare caldă, ca între prieteni, și o execuție absolut impecabilă. 🤎',
-      quote_en: 'Vestibulum vitae sapien in lacus varius dignissim. We chose the shade and interior pockets together. Warm family communication and flawless handcraft. 🤎',
-      bag_model: 'Vespera Satchel — Espresso', sort_order: 2
+      quote_en: '',
+      bag_model: 'Vespera Satchel — Espresso', image_url: '/assets/images/bag-02.jpg', sort_order: 2
     },
     {
       id: 3, first_name: 'Maria', avatar_seed: 'M',
       quote_ro: 'Curabitur blandit tempus porttitor. După doi ani de purtare zilnică, pielea arată și mai nobil decât în prima zi. Primesc complimente oriunde merg și povestesc mereu de atelierul din Neamț! 👜',
-      quote_en: 'Curabitur blandit tempus porttitor. After two years of daily wear, the patina looks even richer than day one. Everyone asks where it was made! 👜',
-      bag_model: 'Silva Bucket — Măsliniu', sort_order: 3
+      quote_en: '',
+      bag_model: 'Silva Bucket — Măsliniu', image_url: '', sort_order: 3
     },
     {
       id: 4, first_name: 'Cristina', avatar_seed: 'C',
       quote_ro: 'Integer posuere erat a ante venenatis dapibus. Un cadou cu inițialele mele ștanțate discret în interior — se simte din prima clipă că nu a atins-o nicio mașină industrială. 🧵',
-      quote_en: 'Integer posuere erat a ante venenatis dapibus. My monogram debossed inside makes it deeply personal — you can feel the human craft in every detail. 🧵',
-      bag_model: 'Rubina Envelope — Bordeaux', sort_order: 4
+      quote_en: '',
+      bag_model: 'Rubina Envelope — Bordeaux', image_url: '', sort_order: 4
     }
   ]
 };

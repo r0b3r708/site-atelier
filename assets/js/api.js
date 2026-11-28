@@ -75,6 +75,41 @@
     return { ok: true, mode: 'local' };
   }
 
+  async function submitTestimonial(payload) {
+    try {
+      const res = await fetch('/api/testimonials', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        const data = await res.json();
+        cachedContent = null;
+        return { ok: true, mode: 'd1', data };
+      }
+      const errData = await res.json().catch(() => ({}));
+      if (res.status >= 400 && res.status < 500) {
+        return { ok: false, error: errData.error || 'Date invalide.' };
+      }
+    } catch (_) {}
+
+    /* Fallback save for local static preview */
+    const local = getLocalData();
+    const item = {
+      id: Date.now(),
+      first_name: payload.first_name,
+      avatar_seed: (payload.first_name || 'A').charAt(0).toUpperCase(),
+      bag_model: payload.bag_model,
+      quote_ro: payload.quote_ro,
+      quote_en: '',
+      image_url: payload.image_url || '',
+      sort_order: 0
+    };
+    local.testimonials = [item, ...(local.testimonials || [])];
+    saveLocalData(local);
+    return { ok: true, mode: 'local', data: item };
+  }
+
   function isLiveApi() {
     return liveApiAvailable;
   }
@@ -82,6 +117,7 @@
   window.AtelierAPI = {
     fetchContent,
     submitInquiry,
+    submitTestimonial,
     getLocalData,
     saveLocalData,
     isLiveApi,

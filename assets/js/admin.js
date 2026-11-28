@@ -345,19 +345,24 @@
             <form id="testimonial-form" class="stitched-card" style="padding:24px;margin-bottom:24px;">
               <h2>➕ Adaugă Testimonial Client</h2>
               <div class="form-grid">
-                <div class="form-field"><label>Prenume client *</label><input name="first_name" required placeholder="ex: Laura" /></div>
-                <div class="form-field"><label>Model geantă</label><input name="bag_model" placeholder="ex: Pera Aurelia — Cognac" /></div>
+                <div class="form-field"><label>Prenume client *</label><input name="first_name" maxlength="60" required placeholder="ex: Laura" /></div>
+                <div class="form-field"><label>Model geantă *</label><input name="bag_model" maxlength="120" required placeholder="ex: Pera Aurelia — Cognac" /></div>
+              </div>
+              <div class="form-field">
+                <label>Testimonial (maxim 500 caractere, fără traducere EN) *</label>
+                <textarea name="quote_ro" rows="4" maxlength="500" required></textarea>
               </div>
               <div class="form-grid">
-                <div class="form-field"><label>Testimonial (RO) *</label><textarea name="quote_ro" rows="3" required></textarea></div>
-                <div class="form-field"><label>Testimonial (EN)</label><textarea name="quote_en" rows="3"></textarea></div>
+                <div class="form-field"><label>URL Fotografie (opțional, 1 imagine)</label><input id="test-img-url" name="image_url" placeholder="/assets/images/bag-01.jpg" /></div>
+                <div class="form-field"><label>Sau încarcă o fotografie</label><input id="test-img-file" type="file" accept="image/jpeg,image/png,image/webp" /></div>
               </div>
               <button type="submit" class="admin-btn admin-btn--primary">💾 Adaugă Testimonial</button>
             </form>
 
             <div class="admin-list">
               ${(d.testimonials || []).map(t => `
-                <div class="admin-item-row" style="grid-template-columns:1fr auto;">
+                <div class="admin-item-row" style="grid-template-columns:${t.image_url ? '76px ' : ''}1fr auto;">
+                  ${t.image_url ? `<img src="${esc(t.image_url)}" alt="${esc(t.bag_model)}" />` : ''}
                   <div>
                     <strong>${esc(t.first_name)}</strong> <span style="color:var(--brass);">· ${esc(t.bag_model)}</span>
                     <p style="margin:4px 0 0;">„${esc(t.quote_ro)}”</p>
@@ -556,12 +561,29 @@
       };
     });
 
-    /* Testimonial submit & delete */
+    /* Testimonial image file upload + submit & delete */
+    const testFile = root.querySelector('#test-img-file');
+    if (testFile) {
+      testFile.addEventListener('change', async () => {
+        if (testFile.files[0]) {
+          root.querySelector('#test-img-url').value = await fileToDataUrl(testFile.files[0]);
+        }
+      });
+    }
+
     root.querySelector('#testimonial-form').addEventListener('submit', async (e) => {
       e.preventDefault();
       const payload = Object.fromEntries(new FormData(e.target).entries());
       if (state.mode === 'd1') await apiReq('/api/testimonials', { method: 'POST', body: JSON.stringify(payload) });
-      else { state.data.testimonials.push({ id: Date.now(), avatar_seed: payload.first_name[0], ...payload }); window.AtelierAPI.saveLocalData(state.data); }
+      else {
+        state.data.testimonials.unshift({
+          id: Date.now(),
+          avatar_seed: (payload.first_name || 'A')[0].toUpperCase(),
+          quote_en: '',
+          ...payload
+        });
+        window.AtelierAPI.saveLocalData(state.data);
+      }
       showToast('Testimonial adăugat! 💬');
       await loadAllData();
       renderDashboard();

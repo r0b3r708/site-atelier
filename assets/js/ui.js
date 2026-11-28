@@ -148,7 +148,7 @@
       <header class="site-header" role="banner">
         <span class="strap-rivet strap-rivet--left" aria-hidden="true"></span>
         <span class="strap-rivet strap-rivet--right" aria-hidden="true"></span>
-        <div class="container header-inner">
+        <div class="header-inner">
           <a href="/" class="site-logo" aria-label="${esc(brand)}">
             <span class="site-logo__mark">${logoMarkSVG()}</span>
             <span class="site-logo__text">
@@ -229,8 +229,10 @@
     const address = setting(settings, 'contact_address');
     const phone = setting(settings, 'contact_phone');
     const email = setting(settings, 'contact_email');
-    const fb = setting(settings, 'social_facebook') || 'https://facebook.com/';
-    const ig = setting(settings, 'social_instagram') || 'https://instagram.com/';
+    const fb = setting(settings, 'social_facebook') || '#';
+    const ig = setting(settings, 'social_instagram') || '#';
+    const fbTarget = fb === '#' ? '' : ' target="_blank" rel="noopener noreferrer"';
+    const igTarget = ig === '#' ? '' : ' target="_blank" rel="noopener noreferrer"';
 
     mount.innerHTML = `
       <div class="chain-leather-divider" aria-hidden="true">
@@ -244,6 +246,7 @@
               <ul class="footer-links">
                 <li><a href="/comanda">👜 ${esc(t('footer_order'))}</a></li>
                 <li><a href="/proces">🪡 ${esc(t('footer_process'))}</a></li>
+                <li><a href="/testimoniale">💬 ${esc(t('nav_testimonials'))}</a></li>
                 <li><a href="/livrare">📦 ${esc(t('footer_delivery'))}</a></li>
                 <li><a href="/termeni">📜 ${esc(t('footer_terms'))}</a></li>
                 <li><a href="/contact">💌 ${esc(t('footer_contact'))}</a></li>
@@ -253,11 +256,11 @@
             <div class="footer-col">
               <h2 class="footer-col__title">${esc(t('footer_col2'))}</h2>
               <div class="footer-socials">
-                <a class="social-pill" href="${esc(fb)}" target="_blank" rel="noopener noreferrer">
+                <a class="social-pill" href="${esc(fb)}"${fbTarget}>
                   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.6c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.5v3.2h2.7V21h3.3z"/></svg>
                   <span>Facebook</span>
                 </a>
-                <a class="social-pill" href="${esc(ig)}" target="_blank" rel="noopener noreferrer">
+                <a class="social-pill" href="${esc(ig)}"${igTarget}>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
                   <span>Instagram</span>
                 </a>
@@ -280,7 +283,6 @@
             <span>© ${new Date().getFullYear()} ${esc(brand)} — ${esc(t('footer_rights'))}</span>
             <div class="footer-bottom__actions">
               <button type="button" class="footer-text-btn" id="open-gdpr-footer">${esc(t('footer_cookies'))}</button>
-              <a href="/admin" class="footer-text-btn">${esc(t('footer_admin'))}</a>
             </div>
           </div>
         </div>

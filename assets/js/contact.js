@@ -19,8 +19,10 @@
     const phone = setting(s, 'contact_phone');
     const email = setting(s, 'contact_email');
     const hours = setting(s, 'contact_hours');
-    const fb = setting(s, 'social_facebook') || 'https://facebook.com/';
-    const ig = setting(s, 'social_instagram') || 'https://instagram.com/';
+    const fb = setting(s, 'social_facebook') || '#';
+    const ig = setting(s, 'social_instagram') || '#';
+    const fbTarget = fb === '#' ? '' : ' target="_blank" rel="noopener noreferrer"';
+    const igTarget = ig === '#' ? '' : ' target="_blank" rel="noopener noreferrer"';
 
     let selectedTopic = preOrder ? 'order' : 'order';
     let selectedLeather = LEATHERS[0];
@@ -61,11 +63,11 @@
             <div class="stitched-card" style="padding:20px;">
               <h3 style="margin-bottom:12px;">${esc(t('footer_col2'))} ✨</h3>
               <div class="footer-socials">
-                <a class="social-pill" href="${esc(fb)}" target="_blank" rel="noopener noreferrer">
+                <a class="social-pill" href="${esc(fb)}"${fbTarget}>
                   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.6c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.5v3.2h2.7V21h3.3z"/></svg>
                   <span>Facebook — Povești & piese gata din atelier</span>
                 </a>
-                <a class="social-pill" href="${esc(ig)}" target="_blank" rel="noopener noreferrer">
+                <a class="social-pill" href="${esc(ig)}"${igTarget}>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
                   <span>Instagram — Culisele cusăturii manuale 🪡</span>
                 </a>

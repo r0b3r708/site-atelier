@@ -63,10 +63,16 @@
     main.innerHTML = `
       <section class="page-hero">
         <div class="container">
-          <div class="page-hero__inner">
-            <span class="eyebrow">${esc(t('process_eyebrow'))}</span>
-            <h1>${esc(t('process_title'))}</h1>
-            <p class="page-hero__lead">${esc(t('process_intro'))}</p>
+          <div class="process-hero-grid">
+            <div class="page-hero__inner">
+              <span class="eyebrow">${esc(t('process_eyebrow'))}</span>
+              <h1>${esc(t('process_title'))}</h1>
+              <p class="page-hero__lead">${esc(t('process_intro'))}</p>
+            </div>
+            <div class="process-hero-media">
+              <img src="/assets/images/blog-02.jpg" alt="${esc(t('process_title'))}" width="1200" height="670" fetchpriority="high" />
+              <span class="process-hero-media__tag">${esc(t('process_hero_badge'))}</span>
+            </div>
           </div>
 
           <!-- Interactive Leather Swatch Bar -->
