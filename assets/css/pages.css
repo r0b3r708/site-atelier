@@ -181,9 +181,20 @@
   margin-top: clamp(22px, 3vw, 34px);
 }
 
+.section-cta-center {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(24px, 3vw, 36px);
+}
+
 .card-cta-end {
   display: flex;
   justify-content: flex-end;
+}
+
+.card-cta-center {
+  display: flex;
+  justify-content: center;
 }
 
 /* Process page balanced 2-column header */
